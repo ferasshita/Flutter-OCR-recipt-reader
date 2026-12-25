@@ -26,19 +26,35 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
 
   Future<void> _parse() async {
     final input = _controller.text.trim();
-    if (input.isEmpty) return;
+    if (input.isEmpty || _isParsing) return;
+
     setState(() {
       _isParsing = true;
       _errorMessage = null;
     });
+
     try {
-      final currency = await ref.read(currentCurrencyProvider.future);
-      final parsed = await ref.read(aiExpenseServiceProvider).parseTextMany(
+      debugPrint('AI: Getting currency...');
+
+      final currency = await ref
+          .read(currentCurrencyProvider.future)
+          .timeout(const Duration(seconds: 10));
+
+      debugPrint('AI: Sending request to Gemini...');
+
+      final parsed = await ref
+          .read(aiExpenseServiceProvider)
+          .parseTextMany(
         input,
         currentDate: DateTime.now(),
         defaultCurrency: currency,
-      );
+      )
+          .timeout(const Duration(seconds: 60));
+
+      debugPrint('AI: Response received successfully');
+
       if (!mounted) return;
+
       context.push(
         '/review',
         extra: ReviewArguments(
@@ -47,12 +63,20 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
           rawInput: input,
         ),
       );
-    } on Object {
+    } on Object catch (error) {
+      debugPrint('AI ERROR: $error');
+
       if (!mounted) return;
-      setState(() => _errorMessage = AppLocalizations.of(context).aiUnavailable);
+
+      setState(() =>
+      _errorMessage = AppLocalizations.of(context).aiUnavailable);
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).aiUnavailable)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).aiUnavailable),
+        ),
       );
+
       context.push('/review', extra: ReviewArguments(rawInput: input));
     } finally {
       if (mounted) setState(() => _isParsing = false);

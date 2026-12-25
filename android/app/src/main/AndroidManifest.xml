@@ -5,7 +5,7 @@
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
-        android:icon="@android:drawable/ic_menu_gallery">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name="edu.university.smart_ai_expense_tracker.MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"

@@ -4,6 +4,7 @@ analyzer:
   exclude:
     - build/**
     - .dart_tool/**
+    - android/**
 
 linter:
   rules:

@@ -85,10 +85,10 @@ class AppDatabase extends GeneratedDatabase {
         await customStatement(
           'INSERT INTO categories(id, nameKey, icon, colorValue) VALUES (?, ?, ?, ?)',
           [
-            Variable.withString(category[0] as String),
-            Variable.withString(category[1] as String),
-            Variable.withString(category[2] as String),
-            Variable.withInt(category[3] as int),
+            category[0] as String,
+            category[1] as String,
+            category[2] as String,
+            category[3] as int,
           ],
         );
       }

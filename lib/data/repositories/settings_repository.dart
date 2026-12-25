@@ -18,7 +18,7 @@ class SettingsRepository {
   Future<void> setValue(String key, String value) async {
     await _database.customStatement(
       'INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-      [Variable.withString(key), Variable.withString(value)],
+      [key, value],
     );
   }
 
@@ -27,9 +27,9 @@ class SettingsRepository {
     return _database.customStatement(
       'INSERT INTO budgets(categoryId, monthKey, limitMinor) VALUES (?, ?, ?) ON CONFLICT(categoryId, monthKey) DO UPDATE SET limitMinor = excluded.limitMinor',
       [
-        Variable<String>(categoryId),
-        Variable.withString(monthKey),
-        Variable.withInt(limitMinor),
+        categoryId,
+        monthKey,
+        limitMinor,
       ],
     );
   }

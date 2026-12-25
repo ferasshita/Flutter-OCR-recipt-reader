@@ -170,7 +170,7 @@ class SettingsScreen extends ConsumerWidget {
             _safeCsvCell(item.source),
           ],
       ];
-      final csv = const ListToCsvConverter().convert(rows);
+      final csv = Csv().encode(rows);
       final temporaryDirectory = await getTemporaryDirectory();
       final file = File('${temporaryDirectory.path}/smart-expenses.csv');
       await file.writeAsString(csv, flush: true);

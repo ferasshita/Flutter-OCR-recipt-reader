@@ -53,4 +53,18 @@ DateTime _previousWeekday(DateTime now, int weekday) {
 }
 
 String normalizeForDate(String text) =>
-    normalizeArabicDigits(text).toLowerCase().replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '');
+    _normalizeArabicDigits(text)
+        .toLowerCase()
+        .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '');
+
+String _normalizeArabicDigits(String text) {
+  return text.replaceAllMapped(
+    RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
+        (match) {
+      final code = match.group(0)!.codeUnitAt(0);
+      return (code >= 0x06F0
+          ? code - 0x06F0
+          : code - 0x0660).toString();
+    },
+  );
+}

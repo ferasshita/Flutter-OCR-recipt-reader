@@ -38,6 +38,7 @@ dev_dependencies:
   drift_dev: ^2.36.0
   freezed: ^4.0.3
   json_serializable: ^6.15.2
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -45,3 +46,4 @@ flutter:
 
   assets:
     - lib/features/ai/prompts/
+

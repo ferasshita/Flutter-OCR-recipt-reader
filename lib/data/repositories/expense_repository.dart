@@ -280,15 +280,15 @@ class ExpenseRepository {
   }
 
   Future<void> cacheCoachReport(
-    String monthKey,
-    Map<String, dynamic> report,
-  ) async {
+      String monthKey,
+      Map<String, dynamic> report,
+      ) async {
     await _database.customStatement(
       'INSERT INTO ai_reports(monthKey, reportJson, createdAt) VALUES (?, ?, ?) ON CONFLICT(monthKey) DO UPDATE SET reportJson = excluded.reportJson, createdAt = excluded.createdAt',
       [
-        Variable.withString(monthKey),
-        Variable.withString(jsonEncode(report)),
-        Variable.withString(DateTime.now().toUtc().toIso8601String()),
+        monthKey,
+        jsonEncode(report),
+        DateTime.now().toUtc().toIso8601String(),
       ],
     );
   }

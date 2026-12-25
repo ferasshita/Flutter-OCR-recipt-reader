@@ -76,7 +76,7 @@ class ReceiptExtractor {
     );
   }
 
-  Uint8List _stripMetadata(List<int> bytes) {
+  Uint8List _stripMetadata(Uint8List bytes) {
     final decoded = img.decodeImage(bytes);
     if (decoded == null) {
       throw const FormatException('Unsupported or unreadable receipt image.');

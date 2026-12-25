@@ -5,7 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
-
+import 'package:flutter/services.dart';
 import 'core/theme/app_theme.dart';
 import 'core/app_preferences.dart';
 import 'features/add_expense/presentation/add_expense_screen.dart';
@@ -28,11 +28,15 @@ Future<void> main() async {
     firebaseReady = true;
   } on FirebaseException {
     firebaseReady = false;
+  } on PlatformException {
+    firebaseReady = false;
   }
-  if (firebaseReady && kReleaseMode) {
+  if (firebaseReady) {
     try {
       await FirebaseAppCheck.instance.activate(
-        providerAndroid: const AndroidPlayIntegrityProvider(),
+        providerAndroid: kDebugMode
+            ? const AndroidDebugProvider()
+            : const AndroidPlayIntegrityProvider(),
       );
     } on FirebaseException {
       firebaseReady = false;
