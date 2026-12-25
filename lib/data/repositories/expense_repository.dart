@@ -164,7 +164,7 @@ class ExpenseRepository {
     final end = DateTime.utc(month.year, month.month + 1);
     final rows = await _database.customSelect(
       '''
-      SELECT CAST(strftime('%d', occurredAt) AS INTEGER) AS day,
+      SELECT CAST(strftime('%d', occurredAt, 'localtime') AS INTEGER) AS day,
              SUM(amountMinor) AS total
       FROM transactions
       WHERE status = 'saved' AND occurredAt >= ? AND occurredAt < ?${currency == null ? '' : ' AND currency = ?'}
@@ -186,8 +186,8 @@ class ExpenseRepository {
     DateTime month, {
     String? currency,
   }) async {
-    final start = DateTime.utc(month.year, month.month);
-    final end = DateTime.utc(month.year, month.month + 1);
+    final start = DateTime(month.year, month.month).toUtc();
+    final end = DateTime(month.year, month.month + 1).toUtc();
     final rows = await _database.customSelect(
       "SELECT categoryId, SUM(amountMinor) AS total FROM transactions WHERE status = 'saved' AND occurredAt >= ? AND occurredAt < ?${currency == null ? '' : ' AND currency = ?'} GROUP BY categoryId",
       variables: [

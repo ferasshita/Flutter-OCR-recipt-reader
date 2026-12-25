@@ -197,12 +197,25 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
                     lineBarsData: [
                       LineChartBarData(
                         spots: [
-                          for (final entry in insights.daily.entries)
-                            FlSpot(entry.key.toDouble(), entry.value.toDouble()),
+                          for (
+                          var day = 1;
+                          day <= DateTime(
+                            DateTime.now().year,
+                            DateTime.now().month + 1,
+                            0,
+                          ).day;
+                          day++
+                          )
+                            FlSpot(
+                              day.toDouble(),
+                              double.parse(
+                                minorUnitsToInput(insights.daily[day] ?? 0, currency),
+                              ),
+                            ),
                         ],
-                        isCurved: true,
+                        isCurved: false,
                         color: Theme.of(context).colorScheme.primary,
-                        dotData: const FlDotData(show: false),
+                        dotData: const FlDotData(show: true),
                         belowBarData: BarAreaData(
                           show: true,
                           color: Theme.of(context)

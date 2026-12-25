@@ -1,1 +1,0 @@
-Read the receipt and identify the explicitly printed final total only; never sum line items or guess. Preserve the merchant's original script. Return null for unknown optional values. The user must review this result before it is saved. The supplied current date is the reference for relative dates. Return one expense object matching the provided schema.
