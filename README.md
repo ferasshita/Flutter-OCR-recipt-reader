@@ -20,6 +20,14 @@ Instead of entering every transaction manually, users can describe expenses in n
 
 The application follows a local-first architecture. Transaction data, budgets, categories, and application settings are stored locally using SQLite.
 
+## Screenshots
+
+| Home | Transactions | Insights |
+|---|---|---|
+| <img src="assets/Screenshot_2026-12-27-01-14-26-722_edu.university.smart_ai_expense_tracker.jpg" alt="Home screen" width="180"> | <img src="assets/Screenshot_2026-12-27-01-14-31-193_edu.university.smart_ai_expense_tracker.jpg" alt="Transactions screen" width="180"> | <img src="assets/Screenshot_2026-12-27-01-14-35-252_edu.university.smart_ai_expense_tracker.jpg" alt="Insights screen" width="180"> |
+| Budgets | Settings | |
+| <img src="assets/Screenshot_2026-12-27-01-14-38-002_edu.university.smart_ai_expense_tracker.jpg" alt="Budgets screen" width="180"> | <img src="assets/Screenshot_2026-12-27-01-14-40-806_edu.university.smart_ai_expense_tracker.jpg" alt="Settings screen" width="180"> | |
+
 ## Features
 
 ### AI-Powered Expense Entry
